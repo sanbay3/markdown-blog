@@ -1,6 +1,7 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Gitで管理しない（GitHubに上げない）ファイルの一覧
+# 詳しくは https://help.github.com/articles/ignoring-files/
 
-# dependencies
+# 依存パッケージ（npm install で再現できるので上げない）
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +11,32 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# テスト結果
 /coverage
 
-# next.js
+# Next.js のビルド成果物（npm run build で毎回作り直される）
 /.next/
 /out/
 
-# production
+# 本番用ビルド
 /build
 
-# misc
+# その他（Macの管理ファイル・秘密鍵）
 .DS_Store
 *.pem
 
-# debug
+# デバッグ用ログ
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# 環境変数ファイル（パスワード等が入るので上げない。必要なら個別に許可する）
 .env*
 
-# vercel
+# Vercel の設定
 .vercel
 
-# typescript
+# TypeScript 関連の自動生成ファイル
 *.tsbuildinfo
 next-env.d.ts

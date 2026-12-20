@@ -1,4 +1,4 @@
-# Notes — Markdown Blog
+# Notes — Markdownブログ
 
 ## 概要
 

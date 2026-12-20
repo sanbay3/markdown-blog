@@ -37,9 +37,9 @@ export default function PostList({ posts, tags }) {
       </div>
 
       {/* aria-live: 絞り込みで件数が変わったことを読み上げソフトに伝える */}
-      <p className="mb-4 font-display text-xs tracking-widest text-muted uppercase" aria-live="polite">
+      <p className="mb-4 font-display text-xs tracking-widest text-muted" aria-live="polite">
         {selectedTag ? `#${selectedTag} — ` : ""}
-        {visiblePosts.length} posts
+        {visiblePosts.length}件の記事
       </p>
 
       <ul className="border-t border-line">
