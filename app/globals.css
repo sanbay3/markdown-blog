@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  @theme に書いた変数は Tailwind のクラスとして使えるようになる。
+  例: --color-accent → bg-accent / text-accent / border-accent
+      --font-display → font-display
+*/
+@theme {
+  --color-paper: #faf9f7; /* 背景 */
+  --color-ink: #1a1a1a; /* 文字 */
+  --color-muted: #6b6b6b; /* 補助の文字 */
+  --color-line: #e6e3dd; /* 線 */
+  --color-accent: #c8553d; /* 差し色（この1色だけ） */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* 英字は Space Grotesk、そこに無い文字（日本語）は Zen Kaku Gothic New で表示される */
+  --font-sans: var(--font-space-grotesk), var(--font-zen-kaku), sans-serif;
+  /* 日付やロゴなど、英数字を主役にしたい所用 */
+  --font-display: var(--font-space-grotesk), var(--font-zen-kaku), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.brand {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* キーボード操作時のフォーカスを分かりやすく */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   記事本文（Markdown から変換された HTML）のスタイル
+   本文の HTML は remark-html が作るのでクラスを付けられない。
+   そこで親要素 .prose の中のタグ（h2, p, ul...）に直接スタイルを当てる。
+   ========================================================= */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 2; /* 日本語は行間を広めにすると読みやすい */
+  letter-spacing: 0.02em;
+}
+
+.prose > * + * {
+  margin-top: 1.5em;
+}
+
+.prose h2 {
+  margin-top: 3em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose h3 {
+  margin-top: 2.5em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* h3 の頭に差し色の短い線 */
+.prose h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 2px;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  background: var(--color-accent);
+}
+
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--color-muted);
+}
+
+.prose blockquote {
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-muted);
+}
+
+/* 文中のコード（`code`） */
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* コードブロック（```） */
+.prose pre {
+  overflow-x: auto; /* 長い行はスマホで横スクロール */
+  padding: 1.25em 1.5em;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.prose hr {
+  margin: 3em auto;
+  width: 3rem;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
