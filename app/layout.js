@@ -26,7 +26,7 @@ export const metadata = {
     // 各記事ページで title を設定すると「記事タイトル | Notes」になる
     template: "%s | Notes",
   },
-  description: "Next.js と Markdown で作った小さなブログ",
+  description: "月に1つWebアプリを作りながら、調べたことやハマったことを書いているブログです。",
 };
 
 export default function RootLayout({ children }) {

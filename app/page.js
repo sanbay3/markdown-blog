@@ -11,12 +11,10 @@ export default function Home() {
   return (
     <>
       <section className="mb-14">
-        <h1 className="text-2xl font-bold leading-relaxed sm:text-3xl">
-          作りながら、
-          <br className="sm:hidden" />
-          学んだことのメモ。
-        </h1>
-        <p className="mt-4 text-sm leading-7 text-muted">毎月ひとつWebアプリを作って、気づいたことを書いています。</p>
+        <h1 className="text-2xl font-bold leading-relaxed sm:text-3xl">アプリ作りのメモ</h1>
+        <p className="mt-4 text-sm leading-7 text-muted">
+          2026年2月から、月に1つWebアプリを作っています。作っている途中で調べたことや、ハマったエラーの直し方を書いています。
+        </p>
       </section>
 
       <PostList posts={posts} tags={tags} />
