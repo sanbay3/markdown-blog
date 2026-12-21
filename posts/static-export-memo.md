@@ -1,15 +1,15 @@
 ---
-title: "【サンプル】Next.jsを静的サイトとして公開するメモ"
+title: "【サンプル】Cloudflare Pagesに公開するまでの手順メモ"
 date: "2026-11-28"
 tags: ["Next.js", "Cloudflare"]
-description: "output: \"export\" で静的書き出しして、Cloudflare Pagesに置くまでの手順メモ。"
+description: "output: \"export\" の設定と、Cloudflare Pages側で入力した内容のメモです。"
 ---
 
-Next.jsのアプリは、サーバーなしの **静的サイト** としても公開できます。
+このブログはCloudflare Pagesで公開しています。10月のポモドーロタイマーでも同じことをしたはずなのに、手順をすっかり忘れていたので、今回はメモしておきます。
 
-## 設定
+## Next.js側の設定
 
-`next.config.mjs` に1行足すだけです。
+`next.config.mjs` に `output: "export"` を追加します。
 
 ```js
 const nextConfig = {
@@ -17,20 +17,25 @@ const nextConfig = {
 };
 ```
 
-`npm run build` を実行すると、`out/` フォルダにHTML・CSS・JSが書き出されます。
+これで `npm run build` を実行すると、`out` フォルダにHTMLなどが書き出されます。Cloudflare Pagesに置くのはこのフォルダです。
 
-## Cloudflare Pagesの設定
+## 記事ページで気をつけること
 
-- ビルドコマンド：`npm run build`
-- 出力ディレクトリ：`out`
+記事ページは `/posts/[slug]` という動的ルートにしています。Next.jsのドキュメントにある「静的書き出しでは使えない機能」の一覧に、次の1行がありました。
 
-## 気をつけること
+> Dynamic Routes with `dynamicParams: true`
 
-静的サイトなので、リクエストのたびにサーバーで処理する機能は使えません。
+これは「ビルド時に作っていないページを、アクセスされてから作る」設定のことです。静的サイトにはそれを作るサーバーがないので、`generateStaticParams` で全記事の一覧を返して、`dynamicParams` は `false` にしておきます。
 
-- 動的なルートは `generateStaticParams` で **ビルド時に全ページ分** を作っておく
-- `next/image` の画像最適化はそのままでは使えない
+## Cloudflare Pages側の設定
+
+1. GitHubのリポジトリをつなぐ
+2. ビルドコマンドに `npm run build` を入力する
+3. 出力ディレクトリに `out` を入力する
+4. 保存してデプロイする
+
+あとはGitHubにpushするたびに、自動でビルドし直してくれます。
 
 ---
 
-記事を追加したら、もう一度ビルドすれば新しいページが作られます。
+記事を増やすときも、`posts` フォルダにMarkdownを足してpushするだけで済みます。
