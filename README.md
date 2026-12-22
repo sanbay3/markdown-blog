@@ -27,6 +27,8 @@ description: "一覧に出す短い説明"
 ここから本文
 ```
 
+先頭に `draft: true` を足すと下書き扱いになり、サイトには表示されません（記事ページも作られません）。公開するときはこの行を消します。
+
 ## 使用技術
 
 - Next.js 16（App Router / `output: "export"` による静的書き出し / `generateStaticParams`）
